@@ -125,18 +125,32 @@ class ScanModule : Module() {
      val dir=File(ctx.cacheDir,"exports").apply{mkdirs()}
      dir.listFiles()?.forEach {it.delete()}
      val f=File(dir,"ScanIQ."+ext)
-     if(ext=="pdf") PdfDocument().use { pdf ->
-       pages.forEachIndexed { i,s ->
-         val b=load(s)
-         val page=pdf.startPage(PdfDocument.PageInfo.Builder(595,842,i+1).create())
-         val k=minOf(595f/b.width,842f/b.height)
-         page.canvas.drawBitmap(b,null,RectF(0f,0f,b.width*k,b.height*k),null)
-         pdf.finishPage(page)
-         b.recycle()
+     if(ext=="pdf") {
+       val pdf=PdfDocument()
+       try {
+         pages.forEachIndexed { i,s ->
+           val b=load(s)
+           try {
+             val page=pdf.startPage(PdfDocument.PageInfo.Builder(595,842,i+1).create())
+             try {
+               val k=minOf(595f/b.width,842f/b.height)
+               page.canvas.drawBitmap(b,null,RectF(0f,0f,b.width*k,b.height*k),null)
+             } finally {
+               pdf.finishPage(page)
+             }
+           } finally {
+             b.recycle()
+           }
+         }
+         f.outputStream().use { stream -> pdf.writeTo(stream) }
+       } finally {
+         pdf.close()
        }
-       f.outputStream().use {pdf.writeTo(it)}
-     } else if(ext=="jpg") File(requireNotNull(Uri.parse(pages.first()).path)).copyTo(f)
-     else f.writeText(body)
+     } else if(ext=="jpg") {
+       File(requireNotNull(Uri.parse(pages.first()).path)).copyTo(f)
+     } else {
+       f.writeText(body)
+     }
      val uri=FileProvider.getUriForFile(ctx,ctx.packageName+".exports",f)
      val intent=Intent(Intent.ACTION_SEND).setType(ctx.contentResolver.getType(uri) ?: "application/octet-stream").putExtra(Intent.EXTRA_STREAM,uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
      requireNotNull(appContext.currentActivity).startActivity(Intent.createChooser(intent,"Share copy"))
