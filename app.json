@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "ScanIQ",
+    "slug": "scaniq",
+    "version": "1.0.0",
+    "android": {
+      "package": "com.scaniq.documentintelligence",
+      "allowBackup": false,
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./mark.png",
+        "backgroundColor": "#4F46E5"
+      }
+    },
+    "plugins": [
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "microphonePermission": false
+        }
+      ]
+    ],
+    "icon": "./icon.png",
+    "splash": {
+      "image": "./mark.png",
+      "backgroundColor": "#4F46E5",
+      "resizeMode": "contain"
+    }
+  }
+}

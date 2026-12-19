@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!requirements.txt
+!main.py
+!backups.py
+!provider.py
+!retrieval.py

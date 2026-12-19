@@ -1,0 +1,29 @@
+{
+  "name": "scaniq",
+  "version": "1.0.0",
+  "private": true,
+  "main": "expo/AppEntry",
+  "scripts": {
+    "android": "expo run:android",
+    "test": "node --experimental-strip-types test.mjs",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "expo": "54.0.38",
+    "expo-crypto": "15.0.9",
+    "expo-dev-client": "6.0.21",
+    "expo-file-system": "19.0.24",
+    "expo-font": "14.0.12",
+    "expo-image-picker": "~17.0.11",
+    "expo-linear-gradient": "15.0.8",
+    "expo-secure-store": "15.0.8",
+    "lucide-react-native": "0.562.0",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-svg": "15.12.1"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/react": "~19.1.10"
+  }
+}
